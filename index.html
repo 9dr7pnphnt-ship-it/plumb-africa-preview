@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plumb Africa Live City</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Commercial plumbing, jetting, civils and construction in Durban. Message Plumb Africa on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#070708;--bg:#121213;--ink:#fff;--soft:#c4c0ba;--line:#3b3936;--accent:#ffbf3f;--accent2:#ffd170;--water:#dcebed;--pipe:#34322f;--deep:#1d1b1a;--deepink:#fff;--deepsoft:#c9c4bd;--chip:#35322f;--shade:8,8,9;--cloud:52,48,45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ink);font:1.0625rem/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+h2,h3,p,ol{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:16px;top:16px;background:#fff;color:#141414;padding:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--accent);color:#17130a;font:700 1.0625rem Sora,system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .25s ease,transform .3s cubic-bezier(.2,.9,.3,1)}
+@media(hover:hover){.btn:hover{background:var(--accent2)}}.btn:active{transform:scale(.96);background:var(--accent2);transition-duration:.08s}.btn svg{width:21px;height:21px;flex:none}
+header{position:fixed;inset:0 0 auto;z-index:6;color:#fff;pointer-events:none;padding:14px 12px 0}
+header::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(rgba(var(--shade),.6),rgba(var(--shade),0));transition:opacity .35s ease}header.on::before{opacity:0}
+/* the dock: one piece of glass that floats at the top and grows into a help panel */
+#dock{--h:64px;position:relative;width:min(760px,100%);margin:0 auto;pointer-events:auto}
+#skin{position:absolute;inset:0 0 auto;height:var(--h);border-radius:32px;background:rgba(var(--shade),.66);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.07),0 14px 36px rgba(0,0,0,.42)}
+.row{position:relative;display:flex;align-items:center;gap:6px;height:var(--h);padding:0 9px 0 20px}
+.row img{width:104px;height:auto;display:block;margin-right:auto}
+.row a,.row button{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 16px;border:0;border-radius:999px;background:none;color:#fff;font:600 .9375rem Sora,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.row a:active,.row button:active{transform:scale(.96);transition-duration:.08s}
+#help{background:rgba(255,255,255,.13);margin-right:4px}#help b{font:inherit}#help svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;transition:transform .3s cubic-bezier(.23,1,.32,1)}#help[aria-expanded=true] svg{transform:rotate(45deg)}
+.row .call{background:var(--accent);color:#17130a;font-weight:700;padding:0 18px 0 13px}.row .call svg{width:23px;height:23px;flex:none;fill:#0c6b35}
+@media(hover:hover) and (pointer:fine){.row a:hover,#help:hover{background:rgba(255,255,255,.2)}.row .call:hover{background:var(--accent2)}.pick a:hover{background:rgba(255,255,255,.17)}}
+#panel{position:absolute;left:0;right:0;top:var(--h);padding:10px 20px 20px;max-height:calc(100vh - 100px);max-height:calc(100svh - 100px);overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0}
+#panel h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;font-weight:700}#panel p{margin-top:4px;color:#dcd8d2;font-size:1rem}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pick a{display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-height:128px;padding:14px;border-radius:20px;background:rgba(255,255,255,.09);color:#fff;font-weight:600;font-size:1rem;line-height:1.25;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s ease,transform .16s cubic-bezier(.23,1,.32,1)}.pick a:active{transform:scale(.97)}.pick svg{width:52px;height:52px}
+.jump{display:none}
+
+/* the flight: plain stacked pictures by default, a zoom-through when .fly is on */
+.scene{position:relative;height:88vh;height:88svh;overflow:hidden;color:#fff;background:rgb(var(--shade))}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.cap{position:absolute;left:max(4.4vw,20px);right:20px;top:50%;transform:translateY(-50%);z-index:2}
+.cap h1,.cap h2{margin:0;font-size:clamp(2.375rem,5.3vw,4.875rem);line-height:1.04;letter-spacing:-.035em;font-weight:700;max-width:8.6em;text-wrap:balance;text-shadow:0 2px 26px rgba(var(--shade),.6)}
+.cap p{margin-top:22px;font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.5;max-width:26em;color:#efece7;text-shadow:0 1px 14px rgba(var(--shade),.8)}
+.cap .btn{margin-top:28px}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}.wg{fill:#25d366}
+#contact .big{display:inline-flex;align-items:center;gap:14px;margin-top:26px;font-weight:700;font-size:clamp(1.625rem,3.2vw,2.5rem);letter-spacing:-.02em;line-height:1.2;text-decoration:none;color:var(--deepink)}#contact .big svg{width:1.15em;height:1.15em;flex:none}@media(hover:hover){#contact .big:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(var(--shade),.82),rgba(var(--shade),.5) 32%,rgba(var(--shade),0) 60%)}
+.fly{height:720vh}
+.fly .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+.fly .scene{position:absolute;inset:0;height:auto;opacity:0;pointer-events:none;will-change:opacity;background:none}
+.fly .shade{will-change:opacity}.fly #film,.fly #spray,.fly #beacon{z-index:1}.fly .scene{z-index:2}.rolling .scene:first-child .pic{visibility:hidden}
+.fly .scene:not(:first-child) .pic{display:none}#film,#spray,#beacon{display:none}.fly #film,.fly #spray{display:block;position:absolute;left:0;top:0;pointer-events:none}.fly #film{width:100%;height:100%}.fly #spray{width:420px;height:400px;transform-origin:0 0;opacity:0;transition:opacity .3s ease}.fly #spray.live{opacity:1}
+.fly #beacon{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,60,.75),rgba(255,150,40,.22) 38%,transparent);pointer-events:none;opacity:0}.fly #beacon.live{animation:beam 1.5s ease-in-out infinite}
+.fly .cap>*{will-change:transform,opacity}
+#cloud{display:none}.fly #cloud{display:block;position:absolute;inset:-30%;z-index:3;opacity:0;pointer-events:none;will-change:transform,opacity;background:
+ radial-gradient(38% 30% at 30% 40%,rgba(var(--cloud),1),rgba(var(--cloud),0)),radial-gradient(42% 34% at 68% 56%,rgba(var(--cloud),1),rgba(var(--cloud),0)),radial-gradient(34% 28% at 50% 26%,rgba(var(--cloud),.95),rgba(var(--cloud),0)),radial-gradient(60% 50% at 50% 50%,rgba(var(--cloud),.9),rgba(var(--cloud),0))}
+#bar{display:none}.fly #bar{display:grid;grid-template-columns:repeat(4,1fr);position:absolute;left:max(4.4vw,20px);bottom:26px;z-index:4;width:min(460px,calc(100vw - 24px));padding:4px;border-radius:999px;background:rgba(var(--shade),.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 28px rgba(var(--shade),.45);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+#bar.held{cursor:grabbing}
+#bar i{position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 8px)/4);border-radius:999px;background:#fff;will-change:transform}
+#bar button{position:relative;min-height:44px;padding:0;border:0;border-radius:999px;background:none;color:#fff;font:600 .9375rem Sora,system-ui,sans-serif;letter-spacing:.005em;cursor:inherit;-webkit-tap-highlight-color:transparent;transition:color .15s ease,opacity .1s ease}
+#bar button[aria-current]{color:#17130a}#bar button:active{opacity:.65}
+#cue{display:none}.fly #cue{display:block;position:absolute;right:max(4.4vw,20px);bottom:36px;z-index:4;color:#fff;font-weight:600;font-size:1rem;transition:opacity .4s ease}
+#cue i{display:inline-block;width:2px;height:26px;background:var(--accent);vertical-align:middle;margin-right:14px;animation:drop 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+@keyframes beam{0%,100%{opacity:.12}45%{opacity:.8}}
+
+/* below the flight: one pipe runs down the page and fills as you scroll */
+#main{position:relative;background:var(--bg)}
+.pipe{position:absolute;left:max(4.4vw,20px);top:0;bottom:0;width:22px;background:var(--pipe);z-index:1}
+.pipe i{position:absolute;inset:0 5px;background:var(--water);transform:scaleY(var(--f,1));transform-origin:top}
+.band{padding:clamp(64px,8vw,120px) max(4.4vw,20px) clamp(64px,8vw,120px) calc(max(4.4vw,20px) + clamp(48px,7vw,110px))}
+.band h2{font-size:clamp(2rem,4vw,3.375rem);line-height:1.06;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+#services ul{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0}
+#services li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px clamp(18px,2.6vw,40px);align-items:center;padding:clamp(20px,2.2vw,32px) 0;border-top:2px solid var(--line)}
+#services svg{width:clamp(76px,8vw,112px);height:auto;display:block}
+#services li::before{content:"";position:absolute;top:-8px;height:14px;background:var(--pipe);left:calc(-1*clamp(48px,7vw,110px) + 22px);width:calc(clamp(48px,7vw,110px) - 22px)}
+#services li::after{content:"";position:absolute;top:-5px;height:8px;background:var(--water);left:calc(-1*clamp(48px,7vw,110px) + 17px);width:calc(clamp(48px,7vw,110px) - 17px);border-radius:0 8px 8px 0;transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.dry li:not(.lit)::after{transform:scaleX(0)}#services svg .w{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.3,1)}.dry li:not(.lit) .w{opacity:0;transform:translateY(-6px)}
+#services h3{font-size:clamp(1.5625rem,3.1vw,2.625rem);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+#services p{color:var(--soft);max-width:34em}
+#services .loop{grid-column:1/-1;position:relative;margin-top:clamp(12px,1.6vw,22px);border-radius:clamp(16px,1.8vw,26px);overflow:hidden;aspect-ratio:20/9;background:#191817}.loop video{display:block;width:100%;height:100%;object-fit:cover}
+.loop button{position:absolute;right:14px;bottom:14px;width:48px;height:48px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;background:rgba(30,28,26,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:transform .16s cubic-bezier(.23,1,.32,1)}.loop button:active{transform:scale(.94)}#services .loop button svg{width:22px;height:22px;fill:currentColor}.loop .pl{display:none}.loop.off .pl{display:block}.loop.off .pa{display:none}
+#contact{background:var(--deep);color:var(--deepink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+#contact>div>p{margin-top:16px;color:var(--deepsoft);max-width:32em}
+fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:600;padding:0;margin-bottom:12px}
+.chips{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;gap:10px}.chips i{position:absolute;left:0;top:0;z-index:-1;height:46px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.chips button{position:relative;height:46px;padding:0 18px;border:0;border-radius:999px;background:none;color:inherit;font:600 1rem Sora,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .15s ease}
+.chips button::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:999px;background:var(--chip);transition:transform .3s cubic-bezier(.2,.9,.3,1),background .2s ease}.chips button:active::before{transform:scale(.93);background:#524d48;transition-duration:.08s}
+@media(hover:hover){.chips button:hover::before{background:#45413d}}.chips button[aria-pressed=true]{color:#141414}
+.phone{background:#efe7de;color:#1c1b22;border-radius:28px;overflow:hidden;border:9px solid #050506;max-width:390px;width:100%;justify-self:center;box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.phone b{display:flex;align-items:center;gap:12px;background:#0b5c50;color:#fff;padding:14px 18px;font-weight:600}
+.phone b span{width:36px;height:36px;border-radius:50%;background:#141414;display:grid;place-items:center;font-size:0.875rem}
+#contact .msg{color:#1c1b22;max-width:none;margin:28px 16px 20px 44px}
+.msg{margin:28px 16px 20px 44px;padding:14px 16px;border-radius:16px 4px 16px 16px;background:#d9fdd3;min-height:104px;font-size:1rem;line-height:1.5;transform-origin:100% 0}
+.phone .btn{display:flex;justify-content:center;margin:0 16px 18px;padding:0 14px}
+footer small{display:block;margin-top:4px;font-size:13px;opacity:.7}footer{background:rgb(var(--shade));color:#c9c5bf;display:flex;flex-wrap:wrap;gap:18px 48px;align-items:center;justify-content:space-between;padding:40px max(4.4vw,20px);position:relative;z-index:2}
+footer img{width:150px;height:auto}footer a{font-weight:600;color:#fff}.foot{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.foot svg{width:22px;height:22px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ #dock{--h:60px}#skin{border-radius:30px}.row{gap:5px;padding:0 7px 0 14px}.row img{width:86px}.row a.t,#help b{display:none}#help{width:46px;padding:0;margin:0}.row .call{padding:0 14px 0 11px;gap:7px;font-size:.875rem}.row .call svg{width:21px;height:21px}
+ #panel{padding:8px 14px 14px}.pick{grid-template-columns:1fr 1fr}.pick a{min-height:112px}
+ .jump{display:flex;gap:8px;margin-top:8px}.jump a{flex:1;display:grid;place-items:center;min-height:46px;border-radius:999px;background:rgba(255,255,255,.09);font-weight:600;text-decoration:none}
+ .cap{top:auto;bottom:max(13vh,102px);transform:none}.cap h1,.cap h2{max-width:none}.cap p{margin-top:14px}.cap .btn{margin-top:20px}
+ .shade{background:linear-gradient(0deg,rgb(var(--shade)) 21%,rgba(var(--shade),.72) 36%,rgba(var(--shade),0) 56%)}
+ .fly .shade{opacity:1!important}
+ .fly{height:600vh}
+ .pipe{width:16px}.pipe i{inset:0 4px}
+ #services .loop{aspect-ratio:4/3}#services li{grid-template-columns:auto minmax(0,1fr)}#services p{grid-column:1/-1}#services li::before{left:calc(-1*clamp(48px,7vw,110px) + 16px);width:calc(clamp(48px,7vw,110px) - 16px)}#services li::after{left:calc(-1*clamp(48px,7vw,110px) + 12px);width:calc(clamp(48px,7vw,110px) - 12px)}
+ #contact{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:520px),(max-width:760px){.fly #cue{display:none}}@media(max-width:480px){.fly #bar{left:12px}#bar button{font-size:min(.74rem,3.15vw);letter-spacing:-.01em}}@media(max-height:520px){.fly #bar{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,color,background!important}.btn:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){#skin,.fly #bar{background:rgb(var(--shade));-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){#skin,.fly #bar{background:#000}#skin{outline:2px solid #fff}.fly #bar{outline:2px solid #fff}.chips button::before{outline:2px solid #fff}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol></svg>
+<a class="skip" href="#main">Skip to services</a>
+<header id="top"><div id="dock"><div id="skin" aria-hidden="true"></div>
+ <div class="row"><img src="img/logo.png" width="618" height="278" alt="Plumb Africa"><a class="t" href="#services">Services</a><a class="t" href="#contact">Contact</a><button type="button" id="help" aria-expanded="false" aria-controls="panel" aria-label="Stuck? Get help"><b>Stuck?</b><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.500v13M3.500 10h13"/></svg></button><a class="call wa" href="https://wa.me/27647906138" aria-label="WhatsApp Plumb Africa on 064 790 6138"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span class="num">064 790 6138</span></a></div>
+ <div id="panel" role="group" aria-labelledby="stuck"><h2 id="stuck">Stuck? What’s the problem?</h2><p>Tap one. Your WhatsApp message will be ready to send.</p><div class="pick"></div><div class="jump"><a href="#services">Services</a><a href="#contact">Contact</a></div></div>
+</div></header>
+
+<div id="flight"><div class="stage">
+ <section class="scene"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/film/tall-e000.webp"><img class="pic" src="img/film/wide-e000.webp" alt=""></picture><div class="shade"></div><div class="cap"><h1>The future <br>runs on pipes.</h1><p>Commercial plumbing, jetting, civils and construction.</p><a class="btn wa" href="https://wa.me/27647906138"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#wa"/></svg>WhatsApp us</a></div></section>
+ <canvas id="film" aria-hidden="true"></canvas><div id="beacon" aria-hidden="true"></div><canvas id="spray" aria-hidden="true"></canvas>
+ <section class="scene"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/film/tall-f045.webp"><img class="pic" src="img/film/wide-f045.webp" alt="Durban at night, with the beachfront, the city towers and Moses Mabhida Stadium" loading=lazy></picture><div class="shade"></div><div class="cap"><h2>Every city has <br>another underneath.</h2><p>Civils: trenching and underground pipelines.</p></div></section>
+ <section class="scene"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/film/tall-f073.webp"><img class="pic" src="img/film/wide-f072.webp" alt="Moses Mabhida Stadium lit up at night" loading=lazy></picture><div class="shade"></div><div class="cap"><h2>Durban is our <br>home ground.</h2><p>Construction: building work for commercial sites.</p></div></section>
+ <section class="scene"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/film/tall-f131.webp"><img class="pic" src="img/film/wide-f131.webp" alt="Three crew members clear a blocked line at a manhole beside the yellow Plumb Africa jetting trailer and the Plumb Africa truck" loading=lazy></picture><div class="shade"></div><div class="cap"><h2>We keep it <br>flowing.</h2><p>Jetting: high-pressure water that clears blocked drains.</p><a class="btn wa" href="https://wa.me/27647906138"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#wa"/></svg>WhatsApp us</a></div></section>
+ <div id="cloud" aria-hidden="true"></div><nav id="bar" aria-label="Our services, as stops on the flight"><i></i><button type="button">Commercial</button><button type="button">Civils</button><button type="button">Construction</button><button type="button">Jetting</button></nav><div id="cue" aria-hidden="true"><i></i>Scroll to fly down</div>
+</div></div>
+
+<main id="main" tabindex="-1">
+ <div class="pipe" aria-hidden="true"><i></i></div>
+ <section class="band" id="services"><h2>What we do</h2><ul>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 34H58V56H4Z" fill="#7b7771"/><path d="M4 34H58V41H4Z" fill="#aeaaa3"/><path d="M2 28H12V62H2Z" fill="#aeaaa3"/><path d="M52 34H66Q86 34 86 54V64H64V58Q64 56 60 56H52Z" fill="#7b7771"/><path d="M61 62H89V70H61Z" fill="#aeaaa3"/><path d="M36 20H44V34H36Z" fill="#dedad3"/><rect x="22" y="12" width="36" height="10" rx="5" fill="#ffbf3f"/><path class="w" d="M75 74C82 84 84 87 84 91A9 9 0 0 1 66 91C66 87 68 84 75 74Z" fill="#d3e4e6"/></svg><h3>Commercial plumbing</h3><p>Water supply, waste and drainage pipework for commercial buildings.</p></li>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="44" fill="#3d3a37"/><circle cx="50" cy="54" r="35" fill="#0f0f10"/><path class="w" d="M16 62A35 35 0 0 0 84 62Q74 56 62 62T40 62T16 62Z" fill="#d3e4e6"/><path d="M98 6L68 36" stroke="#ffbf3f" stroke-width="12" stroke-linecap="round"/><path d="M72 24L82 34L62 50L56 44Z" fill="#fff"/><path class="w" d="M52 50L30 58M50 46L28 44M57 55L48 76" stroke="#eef6f6" stroke-width="5" stroke-linecap="round"/></svg><h3>Jetting</h3><p>High-pressure water that clears blocked drains and sewer lines.</p>
+   <div class="loop"><video muted loop playsinline preload="none" tabindex="-1" aria-label="A jetting nozzle breaks up a blockage in a pipe, and the water behind it runs free" data-src="img/loops/jetting" poster="img/loops/jetting-wide.jpg"></video><button type="button" aria-label="Pause the jetting film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="pl" d="M8 4.500v15l12-7.500z"/></svg></button></div></li>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M2 30H30L36 92H2ZM98 30H70L64 92H98Z" fill="#7b7771"/><path d="M2 30H30L31 39H2ZM98 30H70L69 39H98Z" fill="#aeaaa3"/><path d="M35 84H65L64 92H36Z" fill="#3d3a37"/><circle cx="50" cy="70" r="17" fill="#dedad3"/><circle cx="50" cy="70" r="11" fill="#0f0f10"/><path class="w" d="M39 71H61A11 11 0 0 1 39 71Z" fill="#d3e4e6"/><path d="M14 28L18 8H22L26 28Z" fill="#ff7a2e"/><path d="M16.500 17H23.500L24.500 22H15.500Z" fill="#fff"/><path d="M74 28L78 8H82L86 28Z" fill="#ff7a2e"/><path d="M76.500 17H83.500L84.500 22H75.500Z" fill="#fff"/></svg><h3>Civils</h3><p>Trenching and underground pipelines, including sewer and stormwater.</p></li>
+  <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 44H92V94H44Z" fill="#7b7771"/><path d="M44 44H92V52H44Z" fill="#aeaaa3"/><path d="M52 60H62V70H52ZM74 60H84V70H74ZM52 78H62V88H52Z" fill="#0f0f10"/><path class="w" d="M74 78H84V88H74Z" fill="#d3e4e6"/><path d="M16 10H26V94H16Z" fill="#ffbf3f"/><path d="M4 14H88V22H4Z" fill="#ffbf3f"/><path d="M4 22H14V34H4Z" fill="#dedad3"/><path d="M70 22V34" stroke="#dedad3" stroke-width="3"/><path d="M58 34H82V41H58Z" fill="#ff7a2e"/></svg><h3>Construction</h3><p>Building work for commercial sites.</p></li>
+ </ul></section>
+ <section class="band" id="contact"><div><h2>Tell us what’s going on</h2><p>Tap what fits. We’ll write the message, and you send it on WhatsApp.</p><a class="big wa" href="https://wa.me/27647906138" aria-label="WhatsApp Plumb Africa on 064 790 6138"><svg viewBox="0 0 24 24" aria-hidden="true" class="wg"><use href="#wa"/></svg><span class="num">064 790 6138</span></a>
+  <fieldset><legend>What do you need?</legend><div class="chips" data-k="what"><button type="button" aria-pressed="true">Blocked drain</button><button type="button" aria-pressed="false">Commercial plumbing</button><button type="button" aria-pressed="false">Civils</button><button type="button" aria-pressed="false">Construction</button></div></fieldset>
+  <fieldset><legend>When?</legend><div class="chips" data-k="when"><button type="button" aria-pressed="true">Urgent</button><button type="button" aria-pressed="false">This week</button><button type="button" aria-pressed="false">Planning ahead</button></div></fieldset></div>
+  <div class="phone"><b><span aria-hidden="true">PA</span>Plumb Africa</b><p class="msg" id="msg" aria-live="polite">Hi Plumb Africa, I have a blocked drain. It’s urgent. Can you help?</p><a class="btn" id="send" href="https://wa.me/27647906138"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#wa"/></svg>Send on WhatsApp</a></div>
+ </section>
+</main>
+<footer><img src="img/logo.png" width="618" height="278" alt="Plumb Africa"><span>Durban, KwaZulu-Natal<small>Earth pictures: NASA</small></span><a class="wa foot" href="https://wa.me/27647906138" aria-label="WhatsApp Plumb Africa on 064 790 6138"><svg viewBox="0 0 24 24" aria-hidden="true" class="wg"><use href="#wa"/></svg><span class="num">064 790 6138</span></a></footer>
+
+<script>
+{
+const WA='27647906138',$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+$$('.wa').forEach(a=>a.href=wa('Hi Plumb Africa, I found you on your website. Can you help me with a job?'));
+const WHAT={'Blocked drain':'I have a blocked drain.','Commercial plumbing':'I need commercial plumbing.','Civils':'I need help with a civils job.','Construction':'I need help with a construction job.'},WHEN={'Urgent':'It’s urgent.','This week':'I’d like it looked at this week.','Planning ahead':'I’m planning ahead.'};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+// A spring starts from where things are now and keeps its speed when the target changes, so it can be interrupted at any moment.
+function spring(x,put,{damp=1,resp=.35,eps=.01}={}){const s={x,v:0,to:x,raf:0,last:0,resp};const step=n=>{let dt=Math.min(.064,(n-(s.last||n-16.7))/1000);s.last=n;const w=2*Math.PI/s.resp;for(;dt>0;dt-=.004){const h=Math.min(dt,.004);s.v+=(-w*w*(s.x-s.to)-2*damp*w*s.v)*h;s.x+=s.v*h}
+ if(Math.abs(s.x-s.to)<eps&&Math.abs(s.v)<eps*12){s.x=s.to;s.v=0;s.raf=0;s.last=0;put(s.x);s.done&&s.done()}else{s.raf=requestAnimationFrame(step);put(s.x)}};
+ s.go=(to,v)=>{s.to=to;if(v!=null)s.v=v;if(calm.matches){s.jump(to);s.done&&s.done()}else if(!s.raf)s.raf=requestAnimationFrame(step)};s.stop=()=>{cancelAnimationFrame(s.raf);s.raf=0;s.last=0};s.jump=to=>{s.stop();s.x=s.to=to;s.v=0;put(to)};return s}
+const bubble=spring(1,v=>$('#msg').style.transform=v===1?'':`scale(${v.toFixed(4)})`,{eps:.0005});
+$$('.chips').forEach(g=>{const p=g.appendChild(document.createElement('i')),paint=()=>{p.style.transform=`translate(${X.x.toFixed(2)}px,${Y.x.toFixed(2)}px)`;p.style.width=Z.x.toFixed(2)+'px'};let X={x:0},Y={x:0},Z={x:0};
+ X=spring(0,()=>paint());Y=spring(0,()=>paint());Z=spring(0,()=>paint());
+ g.move=snap=>{const b=$('[aria-pressed=true]',g),k=snap?'jump':'go';X[k](b.offsetLeft);Y[k](b.offsetTop);Z[k](b.offsetWidth)};g.move(1);addEventListener('resize',()=>g.move(1));document.fonts&&document.fonts.ready.then(()=>g.move(1))});
+const pick=k=>$(`[data-k=${k}] [aria-pressed=true]`).textContent;
+const write=()=>{const t=`Hi Plumb Africa, ${WHAT[pick('what')]} ${WHEN[pick('when')]} Can you help?`;$('#msg').textContent=t;$('#send').href=wa(t)};
+$$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));g.move();write();if(!calm.matches){bubble.x=Math.min(bubble.x,.95);bubble.go(1)}}));write();
+
+// the dock: one spring drives the glass, and the contents follow it, so it can be turned around at any moment
+{const dock=$('#dock'),skin=$('#skin'),panel=$('#panel'),help=$('#help'),icons=$$('#services li>svg'),base=()=>$('.row').offsetHeight;let open=false,from=0;
+ [['Blocked drain',1],['Commercial plumbing',0],['Civils',2],['Construction',3]].forEach(([n,i])=>{const a=document.createElement('a');a.href=wa(`Hi Plumb Africa, ${WHAT[n]} Can you help?`);a.append(icons[i].cloneNode(true),n);$('.pick').append(a)});
+ const grow=spring(0,v=>{const k=Math.min(1,Math.max(0,v)),t=Math.max(0,(k-.35)/.65);skin.style.height=v>0?base()+v*panel.offsetHeight+'px':'';panel.style.opacity=calm.matches?k:t;panel.style.transform=calm.matches?'':`translateY(${((1-t)*-14).toFixed(1)}px)`;panel.style.visibility=v>.01?'visible':'hidden'},{damp:.8,resp:.36,eps:.001});
+ const show=(o,back)=>{if(o===open)return;open=o;from=scrollY;help.setAttribute('aria-expanded',o);panel.inert=!o;grow.resp=o?.38:.28;grow.go(o?1:0);if(back)help.focus()};panel.inert=true;
+ help.addEventListener('click',()=>show(!open));addEventListener('keydown',e=>{if(e.key==='Escape'&&open)show(false,true)});
+ addEventListener('pointerdown',e=>{if(open&&!dock.contains(e.target))show(false)});addEventListener('scroll',()=>{if(open&&Math.abs(scrollY-from)>140)show(false)},{passive:true});
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});dock.addEventListener('focusout',e=>{if(open&&e.relatedTarget&&!dock.contains(e.relatedTarget))show(false)});addEventListener('resize',()=>{if(open)grow.jump(1)});
+ // if someone sits still for a while without scrolling, the help button gives one small nudge
+ const nod=spring(1,v=>help.style.transform=v===1?'':`scale(${v.toFixed(3)})`,{damp:.35,resp:.4,eps:.001}),idle=setTimeout(()=>{if(!open&&!calm.matches&&!document.hidden)nod.go(1,2.6)},14000);addEventListener('scroll',()=>clearTimeout(idle),{once:true,passive:true});help.addEventListener('pointerdown',()=>{clearTimeout(idle);nod.jump(1)})}
+
+// the flight
+const F=$('#flight'),S=$$('.scene'),C=S.map(s=>$('.cap',s)),D=S.map(s=>$('.shade',s)),L=C.map(c=>[...c.children]),cloud=$('#cloud'),cue=$('#cue'),head=$('#top'),main=$('#main'),pipe=$('.pipe');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)};
+// One camera flight, saved as numbered pictures. The scroll position picks the picture.
+// Pictures arrive roughly first (every 16th), then fill in. Only those near the current one are kept unpacked, to save memory.
+const film=$('#film'),fx=film.getContext('2d'),N=175,SEAM=43.5,pad=n=>String(n).padStart(3,'0');
+let tall=null,list=[],blobs=[],maps=new Map(),busy=new Set(),turn=0,cur=-1,last='',rolling=false,crisp=new Map();
+const box={x:0,y:0,w:1,h:1},SPOT={wide:{hole:[.5755,.826],size:.105,lamp:[.810,.452]},tall:{hole:[.485,.464],size:.12,lamp:[.859,.321]}};
+function reel(t){tall=t;turn++;const my=turn,step=t?2:1;list=[];for(let i=0;i<44;i+=step)list.push('e'+pad(i));for(let i=t?1:0;i<132;i+=step)list.push('f'+pad(i));
+ maps.forEach(b=>b.close());maps.clear();busy.clear();blobs=[];crisp.forEach(b=>b.close());crisp=new Map();last='';
+ // the pictures travel in 8 packs (animated WebP): pack 0 holds every 8th one, the others fill the gaps
+ const q=[0,1,2,3,4,5,6,7],from=[0,4,2,6,1,3,5,7];let left=2;
+ const next=async()=>{while(q.length&&my===turn){const n=q.shift();try{const f=await fetch(`img/film/${t?'tall':'wide'}-${n}.webp`);if(!f.ok)continue;const d=await f.arrayBuffer();if(my!==turn)return;const v=new DataView(d);let i=from[n];
+  for(let o=12;o<d.byteLength;){const z=v.getUint32(o+4,true);if(v.getUint32(o)===0x414E4D46){const h=new DataView(new ArrayBuffer(12));h.setUint32(0,0x52494646);h.setUint32(4,z-12,true);h.setUint32(8,0x57454250);blobs[i]=new Blob([h,new Uint8Array(d,o+24,z-16)],{type:'image/webp'});i+=8}o+=8+z+(z&1)}
+  unpack()}catch(e){}}if(my===turn&&!--left)crispen(t)};
+ next();setTimeout(next,400)}
+function unpack(){const c=Math.round(Math.max(cur,0)),my=turn;for(const[k,b]of maps)if(k%8&&Math.abs(k-c)>14){b.close();maps.delete(k)}
+ const want=[];for(let d=0;d<11;d++){want.push(c+d);if(d)want.push(c-d)}for(let i=0;i<list.length;i+=8)want.push(i);
+ for(const i of want){if(busy.size>3)return;if(!blobs[i]||maps.has(i)||busy.has(i))continue;busy.add(i);createImageBitmap(blobs[i]).then(b=>{if(my!==turn)return b.close();maps.set(i,b)},()=>{}).then(()=>{if(my!==turn)return;busy.delete(i);paint();unpack()})}}
+// the extra sharp pictures, shown whenever the flight comes to rest on a stop
+function crispen(t){const mine=crisp=new Map();(t?[['e000',0],['f045',44],['f073',58],['f131',87]]:[['e000',0],['f045',89],['f072',116],['f131',175]]).reverse().reduce((w,[n,i])=>w.then(async()=>{if(mine!==crisp)return;try{const f=await fetch(`img/film/${t?'tall':'wide'}-${n}-hi.webp`);if(!f.ok)return;const b=await createImageBitmap(await f.blob());if(mine!==crisp)return b.close();mine.set(i,b);last='';paint()}catch(e){}}),Promise.resolve())}
+function near(i){for(let d=0;d<list.length;d++){if(maps.has(i-d))return i-d;if(maps.has(i+d))return i+d}return-1}
+function paint(still){if(cur<0)return;const a=Math.floor(cur),f=cur-a,seam=tall?21:43,k=cl((f-.25)/.5),mix=!still&&k>0&&k<1&&a!==seam&&maps.has(a)&&maps.has(a+1);const i=mix?a:near(a===seam?a:Math.round(cur));if(i<0)return;const key=i+(mix?':'+k.toFixed(2):'');if(key===last)return;last=key;
+ if(!rolling){rolling=true;F.classList.add('rolling')}fx.globalAlpha=1;fx.drawImage(!mix&&crisp.get(i)||maps.get(i),box.x,box.y,box.w,box.h);if(mix){fx.globalAlpha=k;fx.drawImage(maps.get(i+1),box.x,box.y,box.w,box.h);fx.globalAlpha=1}}
+// scroll position to picture number: slow near each stop, quick in between
+const KP=[0,.25,.48,.72,.95],KF=[0,SEAM,89,116,N],KM=[80,250,70,60,0];
+function frame(p){if(p>=.95)return N;let i=0;while(p>KP[i+1])i++;const h=KP[i+1]-KP[i],t=(p-KP[i])/h,t2=t*t,t3=t2*t;return cl((2*t3-3*t2+1)*KF[i]+(t3-2*t2+t)*h*KM[i]+(3*t2-2*t3)*KF[i+1]+(t3-t2)*h*KM[i+1],0,N)}
+// water thrown up from the manhole
+const cv=$('#spray'),lampEl=$('#beacon'),g=cv.getContext('2d');let wet=false,wr=0,wl=0,drops=[];
+function spawn(o,old){const a=Math.random()+Math.random()-1;Object.assign(o,{x:212+a*50,y:330+Math.random()*8,vx:a*92+(Math.random()-.5)*36,vy:-90-Math.random()*Math.random()*230,g:460,r:.9+Math.random()*2.1,life:.6+Math.random()*.7});o.t=old?Math.random()*o.life:0;return o}
+function wetTick(n){wr=0;if(!wet||document.hidden)return;const dt=Math.min(.04,(n-(wl||n-16))/1000);wl=n;g.clearRect(0,0,420,400);g.lineCap='round';
+ for(const o of drops){o.t+=dt;if(o.t>o.life||(o.vy>0&&o.y>342))spawn(o);o.vy+=o.g*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;const k=1-o.t/o.life;g.globalAlpha=.2+.6*k;g.strokeStyle=o.r>2.2?'#ffffff':'#dfe9ea';g.lineWidth=o.r;g.beginPath();g.moveTo(o.x,o.y);g.lineTo(o.x-o.vx*.022,o.y-o.vy*.022);g.stroke()}
+ wr=requestAnimationFrame(wetTick)}
+function water(v){if(v===wet)return;wet=v;cv.classList.toggle('live',v);lampEl.classList.toggle('live',v);if(v){if(!drops.length){const d=Math.min(2,devicePixelRatio||1);cv.width=420*d;cv.height=400*d;g.scale(d,d);drops=Array.from({length:110},()=>spawn({},true))}wl=0;if(!wr)wr=requestAnimationFrame(wetTick)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wet&&!wr){wl=0;wr=requestAnimationFrame(wetTick)}});
+let shown=0,goal=0,on=false;
+const set=(el,k,v)=>{if(el['_'+k]!==v){el['_'+k]=v;k[0]==='-'?el.style.setProperty(k,v):el.style[k]=v}};
+function size(){const w=innerWidth,h=$('.stage').clientHeight,t=w/h<=1,d=Math.min(devicePixelRatio||1,t?3:2),iw=t?720:1600,ih=t?1440:900,s=Math.max(w/iw,h/ih);if(t!==tall)reel(t);
+ const q=Math.min(d,Math.max(1,(t?1296:2880)/w));film.width=Math.round(w*q);film.height=Math.round(h*q);fx.setTransform(q,0,0,q,0,0);fx.imageSmoothingQuality='high';box.w=iw*s;box.h=ih*s;box.sw=w-box.w;box.sh=h-box.h;box.f=-1;last='';if(cur>=0){aim();paint()}$('.pic',S[0]).style.objectPosition=t?'50% 25%':'74% 50%'}
+// when the window is narrower than the film, lean towards whatever matters in the shot: the Earth, then the stadium, then the crew
+const ease=(f,a,b)=>{const k=cl((f-a)/(b-a));return k*k*(3-2*k)};
+function aim(){const f=cur*N/(list.length-1);if(f===box.f)return;box.f=f;last='';const e=ease(f,138,N);if(tall){box.x=box.sw/2;box.y=box.sh*(.25+.25*e)}else{box.x=box.sw*(.74-.24*ease(f,20,60)+.27*e);box.y=box.sh/2}
+ if(f<N-1)return;const m=SPOT[tall?'tall':'wide'],k=box.w*m.size/152;cv.style.transform=`translate(${box.x+m.hole[0]*box.w-212*k}px,${box.y+m.hole[1]*box.h-334*k}px) scale(${k})`;lampEl.style.left=box.x+m.lamp[0]*box.w+'px';lampEl.style.top=box.y+m.lamp[1]*box.h+'px'}
+// each caption: when it arrives and when it leaves. Its lines follow each other in, then leave together.
+const IN=[-1,.36,.615,.9],OUT=[.075,.545,.79,2];
+function draw(p){const f=frame(p),u=f*(list.length-1)/N;if(Math.abs(u-cur)>.004){cur=u;aim();unpack();paint()}
+ S.forEach((s,i)=>{const live=p>=IN[i]&&p<=OUT[i]+.05;set(s,'opacity',i?(live?'1':'0'):'1');set(s,'pointerEvents',live?'auto':'none');set(C[i],'visibility',live?'visible':'hidden');if(!live){set(D[i],'opacity','0');return}
+  const out=1-sm(p,OUT[i],OUT[i]+.045);set(D[i],'opacity',(sm(p,IN[i],IN[i]+.05)*out).toFixed(3));L[i].forEach((e,n)=>{const a=IN[i]+n*.014,c=i?sm(p,a,a+.04):1;set(e,'opacity',(c*out).toFixed(3));set(e,'translate',`0 ${((1-c)*30-(1-out)*26).toFixed(1)}px`)})});
+ water(f>N-.6);const c=1-cl(Math.abs(f-SEAM)/13);set(cloud,'opacity',cl(c*c*(3-2*c)*1.25).toFixed(3));set(cloud,'transform',`scale(${(1+sm(p,.15,.36)*1.3).toFixed(3)})`);
+ set(cue,'opacity',p<.03?'1':'0');thumb(hold==null?spot(p):hold)}
+// the flight bar: tap a stop, or grab it and fly by hand
+const bar=$('#bar'),knob=$('i',bar),B=$$('button',bar),stops=[0,.48,.72,1];let hold=null,cell=1,drag=null,moved=false;
+const spot=p=>{for(let i=0;i<3;i++)if(p<=stops[i+1])return i+(p-stops[i])/(stops[i+1]-stops[i]);return 3},at=u=>{const i=Math.min(2,Math.floor(u));return stops[i]+(u-i)*(stops[i+1]-stops[i])};
+const rubber=(o,d,k=.55)=>o*d*k/(d+k*Math.abs(o));
+function thumb(u){const c=cl(u,0,3);set(knob,'transform',`translateX(${((c+rubber(u-c,.35))*cell).toFixed(2)}px)`);const n=Math.round(c);B.forEach((b,i)=>{if((b.getAttribute('aria-current')!=null)!==(i===n))i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}
+function fly(u){hold=u;const p=at(cl(u,0,3));glide.stop();glide.x=glide.to=goal=shown=p;glide.v=0;scrollTo({top:F.offsetTop+p*(F.offsetHeight-innerHeight),behavior:'instant'});draw(p)}
+const trip=spring(0,fly,{resp:1.5,eps:.001});trip.done=()=>{hold=null};
+const letGo=()=>{if(trip.raf){trip.stop();hold=null}};
+function depart(i,v=0,resp=1.5){trip.resp=resp;if(hold==null)trip.x=spot(shown);trip.go(i,v)}
+bar.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;letGo();drag={id:e.pointerId,x:e.clientX,u:spot(shown),log:[[e.timeStamp,e.clientX]]}});
+bar.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const d=e.clientX-drag.x;if(!moved){if(Math.abs(d)<8)return;moved=true;drag.x+=Math.sign(d)*8;bar.setPointerCapture(e.pointerId);bar.classList.add('held')}
+ drag.log.push([e.timeStamp,e.clientX]);while(drag.log.length>2&&e.timeStamp-drag.log[0][0]>90)drag.log.shift();fly(drag.u+(e.clientX-drag.x)/cell)});
+const drop=e=>{if(!drag||e.pointerId!==drag.id)return;const l=drag.log,a=l[0],z=l[l.length-1];drag=null;bar.classList.remove('held');if(!moved)return;setTimeout(()=>moved=false);
+ const v=e.type==='pointercancel'||e.timeStamp-z[0]>80||z[0]===a[0]?0:(z[1]-a[1])/(z[0]-a[0])*1000/cell,land=hold+v/1000*.99/(1-.99);trip.x=hold;depart(cl(Math.round(land),0,3),cl(v,-6,6),.6)};
+bar.addEventListener('pointerup',drop);bar.addEventListener('pointercancel',drop);
+B.forEach((b,i)=>b.addEventListener('click',()=>{if(!moved)depart(i)}));bar.addEventListener('keydown',()=>moved=false);
+addEventListener('wheel',letGo,{passive:true});addEventListener('touchstart',e=>{if(!bar.contains(e.target))letGo()},{passive:true});addEventListener('keydown',e=>{if(!bar.contains(e.target))letGo()});
+const glide=spring(0,p=>{shown=cl(p);draw(shown)},{resp:.36,eps:.0003});
+glide.done=()=>paint(true);
+const rows=$$('#services li');$('#services ul').classList.add('dry');
+function read(){const r=F.getBoundingClientRect();if(on&&r.bottom<0)water(false);else if(on&&shown>=.949)water(true);goal=on?cl(-r.top/(r.height-innerHeight)):0;head.classList.toggle('on',main.getBoundingClientRect().top<130);
+ const m=main.getBoundingClientRect();set(pipe,'--f',calm.matches?'1':cl((innerHeight*.62-m.top)/m.height).toFixed(3));const lit=innerHeight*.66;rows.forEach(l=>l.classList.toggle('lit',calm.matches||l.getBoundingClientRect().top<lit))}
+function kick(){read();if(on&&hold==null)glide.go(goal)}
+function rest(){size();cell=knob.offsetWidth||1;read();shown=goal;glide.stop();glide.x=glide.to=goal;glide.v=0;draw(shown)}
+function mode(){on=!calm.matches;F.classList.toggle('fly',on);if(on)rest();else{water(false);for(const e of[...S,...C,...D,...L.flat()]){e.removeAttribute('style');for(const k of['transform','opacity','visibility','pointerEvents','translate'])delete e['_'+k]}read()}}
+// Service films: load near the screen, play only while seen, pause button always there.
+for(const box of $$('.loop')){const v=$('video',box),b=$('button',box),narrow=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)');let seen=false,want=!calm.matches;
+ const look=()=>{box.classList.toggle('off',!want);b.setAttribute('aria-label',(want?'Pause':'Play')+' the jetting film')};
+ const go=()=>{look();if(seen&&want){if(!v.src)v.src=v.dataset.src+(narrow.matches?'-tall':'-wide')+'.mp4';v.play().catch(e=>{if(e.name==='NotAllowedError'){want=false;look()}})}else v.pause()};
+ const pic=()=>{v.poster=v.dataset.src+(narrow.matches?'-tall':'-wide')+'.jpg';if(v.src){v.removeAttribute('src');v.load();go()}};narrow.addEventListener('change',pic);if(narrow.matches)pic();
+ b.addEventListener('click',()=>{want=!want;go()});calm.addEventListener('change',()=>{want=!calm.matches;go()});new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;go()},{rootMargin:'120px'}).observe(box);look()}
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{if(on)rest()});calm.addEventListener('change',mode);mode();
+}
+</script>
+</body>
+</html>
