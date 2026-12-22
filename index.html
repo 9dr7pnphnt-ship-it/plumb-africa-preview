@@ -89,12 +89,20 @@ fieldset{border:0;padding:0;margin:28px 0 0}legend{font-weight:600;padding:0;mar
 .chips button{position:relative;height:46px;padding:0 18px;border:0;border-radius:999px;background:none;color:inherit;font:600 1rem Sora,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .15s ease}
 .chips button::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:999px;background:var(--chip);transition:transform .3s cubic-bezier(.2,.9,.3,1),background .2s ease}.chips button:active::before{transform:scale(.93);background:#524d48;transition-duration:.08s}
 @media(hover:hover){.chips button:hover::before{background:#45413d}}.chips button[aria-pressed=true]{color:#141414}
-.phone{background:#efe7de;color:#1c1b22;border-radius:28px;overflow:hidden;border:9px solid #050506;max-width:390px;width:100%;justify-self:center;box-shadow:0 26px 50px rgba(0,0,0,.5)}
-.phone b{display:flex;align-items:center;gap:12px;background:#0b5c50;color:#fff;padding:14px 18px;font-weight:600}
-.phone b span{width:36px;height:36px;border-radius:50%;background:#141414;display:grid;place-items:center;font-size:0.875rem}
-#contact .msg{color:#1c1b22;max-width:none;margin:28px 16px 20px 44px}
-.msg{margin:28px 16px 20px 44px;padding:14px 16px;border-radius:16px 4px 16px 16px;background:#d9fdd3;min-height:104px;font-size:1rem;line-height:1.5;transform-origin:100% 0}
-.phone .btn{display:flex;justify-content:center;margin:0 16px 18px;padding:0 14px}
+.talk{width:100%;max-width:372px;justify-self:center}
+.phone{position:relative;height:448px;display:flex;flex-direction:column;background:#efe7de;color:#1c1b22;border-radius:40px;overflow:hidden;border:9px solid #050506;box-shadow:0 0 0 1px #4a4641,0 24px 50px rgba(0,0,0,.4);font-size:.9375rem;line-height:1.45}
+.who{display:flex;align-items:center;gap:12px;background:#0b5c50;color:#fff;padding:14px 18px 12px;flex:none}.who>span{width:38px;height:38px;border-radius:50%;background:#141414;display:grid;place-items:center;font-size:.875rem;font-weight:600}.who b{display:block;font-weight:600;font-size:1rem;line-height:1.25}.who small{display:block;font-size:.8125rem;line-height:1.3;color:#d5ebe6}
+.chat{flex:1;min-height:0;overflow:hidden;padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.chat .eg{align-self:center;background:#fffdf8;color:#5a554e;border-radius:9px;padding:3px 12px;font-size:.8125rem}
+.out,.in{padding:9px 13px;max-width:86%}.out{align-self:flex-end;background:#d9fdd3;border-radius:16px 4px 16px 16px;transform-origin:100% 100%}.in{background:#fff;border-radius:4px 16px 16px 16px;transform-origin:0 0}
+.tick{display:block;width:19px;height:12px;margin:2px 0 0 auto;fill:none;stroke:#74807a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s ease}.tick path+path{opacity:0;transition:opacity .15s ease}.tick.two path+path{opacity:1}.tick.read{stroke:#1c93cf}
+.dots{display:flex;gap:5px;padding:14px 15px}.dots i{width:7px;height:7px;border-radius:50%;background:#8b867e;animation:dot 1.1s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.pen{flex:none;display:flex;align-items:flex-end;gap:8px;padding:0 10px 12px}.pen p{flex:1;margin:0;min-height:44px;padding:11px 16px;border-radius:22px;background:#fff;overflow-wrap:break-word}.pen p:empty::before{content:"Message";color:#6d6860}.pen p.on::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:-.18em;background:#0b5c50}
+.pen span{width:44px;height:44px;border-radius:50%;background:#0b7a68;display:grid;place-items:center;flex:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}.pen span.tap{transform:scale(.86)}.pen svg{width:20px;height:20px;fill:#fff}
+.chat [hidden]{display:none}
+.talk .btn{position:relative;z-index:1;display:flex;justify-content:center;margin-top:18px;min-height:56px}
+@media(max-width:359px){.phone{font-size:.875rem;height:470px}.talk .btn{font-size:.9375rem;padding:0 10px;white-space:nowrap}.out,.in{max-width:92%}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 footer small{display:block;margin-top:4px;font-size:13px;opacity:.7}footer{background:rgb(var(--shade));color:#c9c5bf;display:flex;flex-wrap:wrap;gap:18px 48px;align-items:center;justify-content:space-between;padding:40px max(4.4vw,20px);position:relative;z-index:2}
 footer img{width:150px;height:auto}footer a{font-weight:600;color:#fff}.foot{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}.foot svg{width:22px;height:22px}
 @media(max-width:760px),(max-aspect-ratio:1/1){
@@ -144,7 +152,11 @@ footer img{width:150px;height:auto}footer a{font-weight:600;color:#fff}.foot{dis
  <section class="band" id="contact"><div><h2>Tell us what’s going on</h2><p>Tap what fits. We’ll write the message, and you send it on WhatsApp.</p><a class="big wa" href="https://wa.me/27647906138" aria-label="WhatsApp Plumb Africa on 064 790 6138"><svg viewBox="0 0 24 24" aria-hidden="true" class="wg"><use href="#wa"/></svg><span class="num">064 790 6138</span></a>
   <fieldset><legend>What do you need?</legend><div class="chips" data-k="what"><button type="button" aria-pressed="true">Blocked drain</button><button type="button" aria-pressed="false">Commercial plumbing</button><button type="button" aria-pressed="false">Civils</button><button type="button" aria-pressed="false">Construction</button></div></fieldset>
   <fieldset><legend>When?</legend><div class="chips" data-k="when"><button type="button" aria-pressed="true">Urgent</button><button type="button" aria-pressed="false">This week</button><button type="button" aria-pressed="false">Planning ahead</button></div></fieldset></div>
-  <div class="phone"><b><span aria-hidden="true">PA</span>Plumb Africa</b><p class="msg" id="msg" aria-live="polite">Hi Plumb Africa, I have a blocked drain. It’s urgent. Can you help?</p><a class="btn" id="send" href="https://wa.me/27647906138"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#wa"/></svg>Send on WhatsApp</a></div>
+  <div class="talk" id="talk"><p class="sr" id="msg" aria-live="polite"></p>
+   <div class="phone" aria-hidden="true"><div class="who"><span>PA</span><div><b>Plumb Africa</b><small id="stat">WhatsApp</small></div></div>
+    <div class="chat"><span class="eg">Example chat</span><div class="out"><span id="said">Hi Plumb Africa, I have a blocked drain. It’s urgent. Can you help?</span><svg class="tick two read" viewBox="0 0 19 12"><path d="M1.5 6.5 5 10l7-8"/><path d="M8.5 9.5 9 10l7.500-8"/></svg></div><div class="in dots" hidden><i></i><i></i><i></i></div><div class="in" id="back">Hi, thanks for your message. Where are you based?</div></div>
+    <div class="pen"><p id="pen"></p><span><svg viewBox="0 0 24 24"><path d="M3 20.500 21.500 12 3 3.500v6.600L15 12 3 13.900z"/></svg></span></div></div>
+   <a class="btn" id="send" href="https://wa.me/27647906138"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#wa"/></svg>Send on WhatsApp</a></div>
  </section>
 </main>
 <footer><img src="img/logo.png" width="618" height="278" alt="Plumb Africa"><span>Durban, KwaZulu-Natal<small>Earth pictures: NASA</small></span><a class="wa foot" href="https://wa.me/27647906138" aria-label="WhatsApp Plumb Africa on 064 790 6138"><svg viewBox="0 0 24 24" aria-hidden="true" class="wg"><use href="#wa"/></svg><span class="num">064 790 6138</span></a></footer>
@@ -160,13 +172,33 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 function spring(x,put,{damp=1,resp=.35,eps=.01}={}){const s={x,v:0,to:x,raf:0,last:0,resp};const step=n=>{let dt=Math.min(.064,(n-(s.last||n-16.7))/1000);s.last=n;const w=2*Math.PI/s.resp;for(;dt>0;dt-=.004){const h=Math.min(dt,.004);s.v+=(-w*w*(s.x-s.to)-2*damp*w*s.v)*h;s.x+=s.v*h}
  if(Math.abs(s.x-s.to)<eps&&Math.abs(s.v)<eps*12){s.x=s.to;s.v=0;s.raf=0;s.last=0;put(s.x);s.done&&s.done()}else{s.raf=requestAnimationFrame(step);put(s.x)}};
  s.go=(to,v)=>{s.to=to;if(v!=null)s.v=v;if(calm.matches){s.jump(to);s.done&&s.done()}else if(!s.raf)s.raf=requestAnimationFrame(step)};s.stop=()=>{cancelAnimationFrame(s.raf);s.raf=0;s.last=0};s.jump=to=>{s.stop();s.x=s.to=to;s.v=0;put(to)};return s}
-const bubble=spring(1,v=>$('#msg').style.transform=v===1?'':`scale(${v.toFixed(4)})`,{eps:.0005});
 $$('.chips').forEach(g=>{const p=g.appendChild(document.createElement('i')),paint=()=>{p.style.transform=`translate(${X.x.toFixed(2)}px,${Y.x.toFixed(2)}px)`;p.style.width=Z.x.toFixed(2)+'px'};let X={x:0},Y={x:0},Z={x:0};
  X=spring(0,()=>paint());Y=spring(0,()=>paint());Z=spring(0,()=>paint());
  g.move=snap=>{const b=$('[aria-pressed=true]',g),k=snap?'jump':'go';X[k](b.offsetLeft);Y[k](b.offsetTop);Z[k](b.offsetWidth)};g.move(1);addEventListener('resize',()=>g.move(1));document.fonts&&document.fonts.ready.then(()=>g.move(1))});
 const pick=k=>$(`[data-k=${k}] [aria-pressed=true]`).textContent;
-const write=()=>{const t=`Hi Plumb Africa, ${WHAT[pick('what')]} ${WHEN[pick('when')]} Can you help?`;$('#msg').textContent=t;$('#send').href=wa(t)};
-$$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));g.move();write();if(!calm.matches){bubble.x=Math.min(bubble.x,.95);bubble.go(1)}}));write();
+const write=()=>{const t=`Hi Plumb Africa, ${WHAT[pick('what')]} ${WHEN[pick('when')]} Can you help?`;$('#msg').textContent=t;$('#send').href=wa(t);return t};
+$$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed',x===b));g.move();chat.say(write())}));
+// The phone: slides up when seen, types the message, sends it, gets a reply. A new pick starts it again. The amber button always holds the real message.
+const chat=(()=>{const box=$('#talk'),ph=$('.phone',box),out=$('.out',box),tick=$('.tick',box),dots=$('.dots',box),back=$('#back'),pen=$('#pen'),stat=$('#stat'),tap=$('.pen span',box),btn=$('#send');
+ const o=v=>Math.min(1,Math.max(0,v));let run=0,seen=false,due=true,up=false,text='';
+ const pop=(el,y)=>{const s=spring(0,v=>{el.style.transform=v===1?'':`translateY(${((1-v)*y).toFixed(2)}px) scale(${(.9+.1*v).toFixed(4)})`;el.style.opacity=o(v*1.6)},{damp:.72,resp:.38,eps:.0008});return()=>{el.hidden=false;s.jump(0);s.go(1)}};
+ const popOut=pop(out,70),popDots=pop(dots,14),popBack=pop(back,14);
+ const rise=spring(0,v=>{ph.style.transform=v===1?'':`translateY(${((1-v)*150).toFixed(2)}px) rotate(${((1-v)*5).toFixed(3)}deg)`;ph.style.opacity=o(v*1.5)},{damp:.78,resp:.62,eps:.0005});
+ const hop=spring(1,v=>btn.style.transform=v===1?'':`scale(${v.toFixed(4)})`,{damp:.32,resp:.34,eps:.0006});
+ const clear=()=>{out.hidden=dots.hidden=back.hidden=true;tick.classList.remove('two','read');pen.textContent='';pen.classList.remove('on');tap.classList.remove('tap');stat.textContent='WhatsApp'};
+ const full=()=>{run++;due=false;up=true;rise.jump(1);clear();$('#said').textContent=text;for(const e of[out,back]){e.hidden=false;e.style.transform=e.style.opacity=''}tick.classList.add('two','read')};
+ async function play(){const me=++run,wait=ms=>new Promise((ok,no)=>setTimeout(()=>me===run?ok():no(play),ms));due=false;clear();
+  try{if(!up){up=true;rise.go(1);await wait(620)}else await wait(160);
+   pen.classList.add('on');for(let i=1;i<=text.length;i++){pen.textContent=text.slice(0,i);await wait(/[.,?]/.test(text[i-1])?130:20+Math.random()*18)}
+   await wait(280);tap.classList.add('tap');await wait(130);tap.classList.remove('tap');pen.classList.remove('on');pen.textContent='';$('#said').textContent=text;popOut();
+   await wait(480);tick.classList.add('two');await wait(620);tick.classList.add('read');
+   await wait(420);stat.textContent='typing…';popDots();await wait(1700);dots.hidden=true;stat.textContent='WhatsApp';popBack();
+   await wait(560);hop.go(1,1.7)}catch(e){if(e!==play)throw e}}
+ const start=()=>{if(calm.matches)full();else if(seen&&due)play()};
+ calm.addEventListener('change',()=>{if(calm.matches)full()});
+ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;start()},{threshold:.4}).observe(box);
+ return{say(t){text=t;due=true;if(calm.matches)return full();run++;clear();start()},init(t){text=t;if(calm.matches)full();else{clear();rise.jump(0)}}}})();
+chat.init(write());
 
 // the dock: one spring drives the glass, and the contents follow it, so it can be turned around at any moment
 {const dock=$('#dock'),skin=$('#skin'),panel=$('#panel'),help=$('#help'),icons=$$('#services li>svg'),base=()=>$('.row').offsetHeight;let open=false,from=0;
