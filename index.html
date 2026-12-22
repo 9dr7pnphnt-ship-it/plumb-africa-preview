@@ -130,6 +130,7 @@ footer small{display:block;margin-top:4px;font-size:13px;opacity:.7}footer{backg
 @media(prefers-reduced-transparency:reduce){#skin,.fly #bar{background:rgb(var(--shade));-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-contrast:more){#skin,.fly #bar{background:#000}#skin{outline:2px solid #fff}.fly #bar{outline:2px solid #fff}.chips button::before{outline:2px solid #fff}}
 @media(max-width:760px) and (max-height:740px){.fly #cue{top:84px}}
+@media(min-width:761px) and (min-aspect-ratio:1001/1000) and (max-aspect-ratio:3/2){.fly .cap{top:clamp(150px,34%,300px);right:auto;width:min(34vw,430px)}.fly .cap h1,.fly .cap h2{font-size:clamp(2rem,4.4vw,3.500rem)}.fly .cap p{margin-top:14px}.fly .cap .btn{margin-top:18px}.fly .scene:last-of-type .cap{width:min(30vw,400px)}}
 </style>
 </head>
 <body>
@@ -268,7 +269,7 @@ const ease=(f,a,b)=>{const k=cl((f-a)/(b-a));return k*k*(3-2*k)};
 function aim(){const f=cur*N/(list.length-1);if(f===box.f)return;box.f=f;last='';const e=ease(f,138,CREW);if(tall){box.x=box.sw/2;box.y=box.sh*(.25+.25*e)}else{box.x=box.sw*(.74-.24*ease(f,20,60)+.27*e-.27*ease(f,178,196)+.13*ease(f,219,240));box.y=box.sh/2}
  if(f<CREW-1)return;const T=TRK[tall?'tall':'wide'],n=cl(f-CREW,0,43),i=Math.min(42,Math.floor(n)),q=n-i,m=T.g[i].map((v,c)=>v+(T.g[i+1][c]-v)*q),k=box.w*SPOT[tall?'tall':'wide'].size*m[4]/152;
  cv.style.transform=`translate(${box.x+m[2]*box.w-212*k}px,${box.y+m[3]*box.h-334*k}px) scale(${k})`;lampEl.style.transform=`translate(${box.x+m[0]*box.w}px,${box.y+m[1]*box.h}px) scale(${(Math.min(1.800,.7+.3*m[4])).toFixed(3)})`;
- xr.style.width=box.w+'px';xr.style.height=box.h+'px';xr.style.transform=`translate(${box.x}px,${box.y}px)`;if(xr._t!==tall){xr._t=tall;const u=T.u,pt=a=>a.map(v=>(v[0]*100).toFixed(2)+','+(v[1]*100).toFixed(2)).join(' ');xr.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline class="fw" points="${pt(u.flow)}"/><polyline class="fh" points="${pt(u.up)}"/></svg>`+u.tags.map(t=>`<b class="${t[3]||''}" style="left:${t[1]*100}%;top:${t[2]*100}%">${t[0]}</b>`).join('')}}
+ xr.style.width=box.w+'px';xr.style.height=box.h+'px';xr.style.transform=`translate(${box.x}px,${box.y}px)`;if(xr._t!==tall){xr._t=tall;const u=T.u,pt=a=>a.map(v=>(v[0]*100).toFixed(2)+','+(v[1]*100).toFixed(2)).join(' ');xr.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline class="fw" points="${pt(u.flow)}"/><polyline class="fh" points="${pt(u.up)}"/></svg>`+u.tags.map(t=>`<b class="${t[3]||''}" style="left:${t[1]*100}%;top:${t[2]*100}%">${t[0]}</b>`).join('')}for(const b of xr.querySelectorAll('b')){b.style.marginLeft='';const over=box.x+b.offsetLeft-15+b.offsetWidth-(innerWidth-20);if(over>0)b.style.marginLeft=-over+'px'}}
 // each caption: when it arrives and when it leaves. Its lines follow each other in, then leave together.
 const IN=[-1,.223,.381,.558,.7,.925],OUT=[.047,.338,.49,.63,.785,2];
 function draw(p){const f=frame(p),u=f*(list.length-1)/N;if(Math.abs(u-cur)>.004){cur=u;aim();unpack();paint()}
