@@ -1,0 +1,37 @@
+// Real satellites and named stars over the opening picture of the Earth, placed with the same camera the film was made with (source/blender/earth.py).
+const R = Math.PI / 180, RE = 6378.135, sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(...a), unit = a => { const l = len(a); return a.map(v => v / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), lerp = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const P = (lo, la, r = 1) => [r * Math.cos(la * R) * Math.cos(lo * R), r * Math.cos(la * R) * Math.sin(lo * R), r * Math.sin(la * R)];
+const LO = 25, LA = -48, R0 = 2.22, D = P(31.03, -29.86), LIMB = Math.asin(1 / R0) / R;
+const look = off => { const d = P(LO, LA).map(v => -v), n = unit(add([0, 0, 1], d, -d[2])); return unit(add(d.map(v => v * Math.cos(off * R)), n, Math.sin(off * R))); };
+export function camera(f, tall) { const t = Math.min(1, f / 43), e = t * t * (3 - 2 * t) * .7 + .3 * t, dist = Math.exp(Math.log(R0 - 1) * (1 - e) + Math.log(.15) * e); let g = Math.min(1, e * 1.12); g = g * g * (3 - 2 * g);
+  const p = P(LO + (31.03 - LO) * g, LA + (-31.2 - LA) * g, 1 + dist), d = unit(lerp(look(LIMB - (tall ? 6 : 4.2)), unit(sub(D, p)), Math.min(1, g * 1.05))), x = unit(cross(d, [0, 0, 1])), y = cross(x, d), z = (tall ? 78 - 14 * g : 36) / 36, sx = tall ? 0 : -.13 * (1 - g), sy = tall ? -.5 * (1 - g) - .22 * g : 0, a = tall ? .5 : 1600 / 900;
+  const to = v => { const w = dot(v, d); return w <= 0 ? null : [.5 + z * dot(v, x) / w - sx, .5 - (z * dot(v, y) / w - sy) * a]; };
+  const clear = (v, far) => { const u = unit(v), b = dot(p, u), c = dot(p, p) - 1.012, q = b * b - c; return q < 0 || -b - Math.sqrt(q) < 0 || (far && len(v) < -b - Math.sqrt(q)); };
+  return { point: q => { const v = sub(q, p); return clear(v, true) ? to(v) : null; }, star: v => clear(v) ? to(v) : null }; }
+export const spin = ms => ((280.46061837 + 360.98564736629 * (ms / 86400000 + 2440587.5 - 2451545)) % 360 + 360) % 360; // which way the Earth is turned
+export function where(s, ms) { // orbit with the main pull of the Earth's bulge: good to a few kilometres when the data is fresh
+  const [, ep, n0, e, inc, ra, w, m, nd] = s, dt = (ms - Date.parse(ep)) / 86400000, n = n0 * 2 * Math.PI / 86400, a = Math.cbrt(398600.8 / n / n), i = inc * R, k = 1.5 * .00108263 * (RE / (a * (1 - e * e))) ** 2 * n0 * 360, O = (ra - k * Math.cos(i) * dt) * R, W = (w + k * (2 - 2.5 * Math.sin(i) ** 2) * dt) * R, M = ((m + (n0 * dt + nd * dt * dt) * 360 + k * 0) % 360) * R; let E = M; for (let j = 0; j < 5; j++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const u = Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e) + W, r = a * (1 - e * Math.cos(E)) / RE, c = Math.cos(u), q = Math.sin(u), x = r * (Math.cos(O) * c - Math.sin(O) * q * Math.cos(i)), y = r * (Math.sin(O) * c + Math.cos(O) * q * Math.cos(i)), z = r * q * Math.sin(i), g = spin(ms) * R; return [x * Math.cos(g) + y * Math.sin(g), -x * Math.sin(g) + y * Math.cos(g), z]; }
+let got, ready; const file = () => got ||= fetch('life/data/sky.json').then(r => r.json());
+export const load = () => ready ||= (async () => { // the satellites, with fresh orbit data when ours is old
+  const data = await file(); let sats = data.sats;
+  const age = () => (Date.now() - Math.max(...sats.slice(0, 2).map(s => Date.parse(s[1])))) / 86400000;
+  const names = new Map(data.sats.map(s => [s[9], s[0]]));
+  if (age() > 3) try { // orbit data gets old: ask CelesTrak for fresh ones, at most once a day per visitor
+    let c = JSON.parse(localStorage.skySats || 'null'); if (!c || Date.now() - c.at > 86400000) { const j = (await Promise.all(['stations', 'science', 'visual'].map(n => fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${n}&FORMAT=json`).then(r => r.json())))).flat(); c = { at: Date.now(), s: j.filter(q => names.has(q.NORAD_CAT_ID)).map(q => [names.get(q.NORAD_CAT_ID), q.EPOCH.slice(0, 23) + 'Z', q.MEAN_MOTION, q.ECCENTRICITY, q.INCLINATION, q.RA_OF_ASC_NODE, q.ARG_OF_PERICENTER, q.MEAN_ANOMALY, q.MEAN_MOTION_DOT]) }; localStorage.skySats = JSON.stringify(c); }
+    if (c.s.length > 10) sats = c.s; } catch { }
+  if (age() > 14) sats = []; // too old to be called real
+  return sats; })();
+export async function sky(host, state, avoid) {
+  const data = await file(), cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.id = 'skyreal'; cv.setAttribute('aria-hidden', 'true'); host.after(cv); let sats = await load(), W = 0, H = 0, sp = 0, raf = 0, blocks = [], at = 0;
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = host.clientWidth; H = host.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); blocks = []; }; new ResizeObserver(size).observe(host); size();
+  const tick = t => { raf = requestAnimationFrame(tick); if (document.hidden) return; const s = state(); if (!s || s.f > 40) { if (sp) { g.clearRect(0, 0, W, H); sp = 0; } return; } sp = 1;
+    const fade = 1 - Math.min(1, Math.max(0, (s.f - 24) / 14)), now = Date.now(), cam = camera(s.f, s.tall), px = q => [s.box.x + q[0] * s.box.w, s.box.y + q[1] * s.box.h], small = W < 760, taken = []; g.clearRect(0, 0, W, H); if (t - at > 500 || !blocks.length) { at = t; const o = host.getBoundingClientRect(); blocks = avoid().map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - o.left - 10, r.top - o.top - 8, r.right - o.left + 10, r.bottom - o.top + 8]); }
+    g.font = `600 ${small ? 11 : 12.5}px Sora,system-ui,sans-serif`; g.textBaseline = 'middle';
+    const free = r => ![...blocks, ...taken].some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1]), name = (n, x, y, c) => { const w = g.measureText(n).width; for (const X of [x + 10, x - 10 - w]) { const r = [X - 4, y - 10, X + w + 4, y + 10]; if (X > 12 && X + w < W - 12 && y > 12 && y < H - 12 && free(r)) { taken.push(r); g.shadowColor = '#000'; g.shadowBlur = 5; g.fillStyle = c; g.fillText(n, X, y); g.shadowBlur = 0; return 1; } } return 0; };
+    const behind = (x, y) => blocks.some(b => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
+    let n = 0; const S = sats.map(q => [q[0], cam.point(where(q, now)), q]).filter(q => q[1]).map(q => [q[0], ...px(q[1]), q[2]]).filter(q => q[1] > 0 && q[1] < W && q[2] > 0 && q[2] < H && !behind(q[1], q[2]));
+    for (const [nm, x, y, q] of S) { const b = cam.point(where(q, now - 25000)); g.globalAlpha = fade; if (b) { const [X, Y] = px(b), l = g.createLinearGradient(x, y, X, Y); l.addColorStop(0, 'rgba(255,191,63,.8)'); l.addColorStop(1, 'rgba(255,191,63,0)'); g.strokeStyle = l; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); g.lineTo(X, Y); g.stroke(); } g.fillStyle = '#ffd170'; g.beginPath(); g.arc(x, y, 2.3, 0, 7); g.fill(); if (n < (small ? 3 : 6)) n += name(nm, x, y, '#ffe2a6'); }
+    const G = spin(now); let k = 0; for (const [nm, ra, de, mag] of data.stars) { const q = cam.star(P(ra - G, de)); if (!q) continue; const [x, y] = px(q); if (x < 0 || x > W || y < 0 || y > H || behind(x, y)) continue; g.globalAlpha = fade * .95; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, Math.max(1.1, 2.7 - mag * .4), 0, 7); g.fill(); if (k < (small ? 3 : 6)) k += name(nm, x, y, 'rgba(255,255,255,.82)'); } g.globalAlpha = 1; window.skySeen = { satellites: S.map(q => q[0]), named: n, stars: k }; };
+  raf = requestAnimationFrame(tick);
+}
